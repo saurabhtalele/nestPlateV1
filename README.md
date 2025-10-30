@@ -89,6 +89,32 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 
 ## Stay in touch
 
+
+# Environment variables declared in this file are NOT automatically loaded by Prisma.
+# Please add `import "dotenv/config";` to your `prisma.config.ts` file, or use the Prisma CLI with Bun
+# to load environment variables from .env files: https://pris.ly/prisma-config-env-vars.
+
+# Prisma supports the native connection string format for PostgreSQL, MySQL, SQLite, SQL Server, MongoDB and CockroachDB.
+# See the documentation for all the connection string options: https://pris.ly/d/connection-strings
+
+# The following `prisma+postgres` URL is similar to the URL produced by running a local Prisma Postgres 
+# server with the `prisma dev` CLI command, when not choosing any non-default ports or settings. The API key, unlike the 
+# one found in a remote Prisma Postgres URL, does not contain any sensitive information.
+
+
+
+NODE_ENV=local
+PORT=3000
+DATABASE_URL="postgresql://postgres:sdfsd@localhost:5432/sdsd?schema=public&connection_limit=9&pool_timeout=30&connect_timeout=15&statement_timeout=60000&idle_in_transaction_session_timeout=30000"
+JWT_SECRET=dev-secret-key
+DEBUG=true
+CORS_ENABLED=true
+CORS_ORIGIN=http://localhost:3000,http://localhost:3001
+MAIL_HOST=smtp.mailtrap.io
+MAIL_PORT=587
+MAIL_USER=dev@example.com
+MAIL_PASSWORD=dev-password
+
 - Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
 - Website - [https://nestjs.com](https://nestjs.com/)
 - Twitter - [@nestframework](https://twitter.com/nestframework)
