@@ -1,0 +1,168 @@
+{
+  "SYSTEM": {
+    "INTERNAL_SERVER_ERROR": {
+      "statusCode": 500,
+      "message": "An unexpected error occurred",
+      "errorCode": "SYS_001"
+    },
+    "SERVICE_UNAVAILABLE": {
+      "statusCode": 503,
+      "message": "Service temporarily unavailable",
+      "errorCode": "SYS_002"
+    },
+    "DATABASE_ERROR": {
+      "statusCode": 500,
+      "message": "Database operation failed",
+      "errorCode": "SYS_003"
+    },
+    "DATABASE_CONNECTION_ERROR": {
+      "statusCode": 503,
+      "message": "Failed to connect to database",
+      "errorCode": "SYS_004"
+    },
+    "DATABASE_TIMEOUT": {
+      "statusCode": 408,
+      "message": "Database operation timed out",
+      "errorCode": "SYS_005"
+    }
+  },
+  "DATABASE": {
+    "UNIQUE_CONSTRAINT_VIOLATION": {
+      "statusCode": 409,
+      "message": "A record with {field} already exists",
+      "errorCode": "DB_001"
+    },
+    "FOREIGN_KEY_VIOLATION": {
+      "statusCode": 400,
+      "message": "Related record not found for {field}",
+      "errorCode": "DB_002"
+    },
+    "RECORD_NOT_FOUND": {
+      "statusCode": 404,
+      "message": "{entity} not found",
+      "errorCode": "DB_003"
+    },
+    "INVALID_DATA": {
+      "statusCode": 400,
+      "message": "Invalid data provided for {field}",
+      "errorCode": "DB_004"
+    },
+    "TRANSACTION_FAILED": {
+      "statusCode": 500,
+      "message": "Transaction failed due to conflict",
+      "errorCode": "DB_005"
+    }
+  },
+  "VALIDATION": {
+    "INVALID_INPUT": {
+      "statusCode": 400,
+      "message": "Invalid input provided",
+      "errorCode": "VAL_001"
+    },
+    "MISSING_REQUIRED_FIELD": {
+      "statusCode": 400,
+      "message": "Required field is missing: {field}",
+      "errorCode": "VAL_002"
+    },
+    "INVALID_FORMAT": {
+      "statusCode": 400,
+      "message": "Invalid format for {field}",
+      "errorCode": "VAL_003"
+    }
+  },
+  "AUTHENTICATION": {
+    "UNAUTHORIZED": {
+      "statusCode": 401,
+      "message": "Authentication required",
+      "errorCode": "AUTH_001"
+    },
+    "INVALID_CREDENTIALS": {
+      "statusCode": 401,
+      "message": "Invalid username or password",
+      "errorCode": "AUTH_002"
+    },
+    "TOKEN_EXPIRED": {
+      "statusCode": 401,
+      "message": "Authentication token has expired",
+      "errorCode": "AUTH_003"
+    },
+    "INVALID_TOKEN": {
+      "statusCode": 401,
+      "message": "Invalid authentication token",
+      "errorCode": "AUTH_004"
+    }
+  },
+  "AUTHORIZATION": {
+    "FORBIDDEN": {
+      "statusCode": 403,
+      "message": "You don't have permission to access this resource",
+      "errorCode": "AUTHZ_001"
+    },
+    "INSUFFICIENT_PERMISSIONS": {
+      "statusCode": 403,
+      "message": "Insufficient permissions for this operation",
+      "errorCode": "AUTHZ_002"
+    }
+  },
+  "USER": {
+    "USER_NOT_FOUND": {
+      "statusCode": 404,
+      "message": "User not found",
+      "errorCode": "USER_001"
+    },
+    "USER_ALREADY_EXISTS": {
+      "statusCode": 409,
+      "message": "User with email {email} already exists",
+      "errorCode": "USER_002"
+    },
+    "USER_INACTIVE": {
+      "statusCode": 403,
+      "message": "User account is inactive",
+      "errorCode": "USER_003"
+    },
+    "INVALID_USER_STATUS": {
+      "statusCode": 400,
+      "message": "Invalid user status transition from {from} to {to}",
+      "errorCode": "USER_004"
+    }
+  },
+  "ORDER": {
+    "ORDER_NOT_FOUND": {
+      "statusCode": 404,
+      "message": "Order not found",
+      "errorCode": "ORD_001"
+    },
+    "INSUFFICIENT_STOCK": {
+      "statusCode": 400,
+      "message": "Insufficient stock for product {productName}",
+      "errorCode": "ORD_002"
+    },
+    "ORDER_ALREADY_PROCESSED": {
+      "statusCode": 409,
+      "message": "Order has already been processed",
+      "errorCode": "ORD_003"
+    },
+    "INVALID_ORDER_STATUS": {
+      "statusCode": 400,
+      "message": "Cannot change order status from {currentStatus} to {newStatus}",
+      "errorCode": "ORD_004"
+    }
+  },
+  "PAYMENT": {
+    "PAYMENT_FAILED": {
+      "statusCode": 402,
+      "message": "Payment processing failed",
+      "errorCode": "PAY_001"
+    },
+    "INVALID_PAYMENT_METHOD": {
+      "statusCode": 400,
+      "message": "Invalid payment method",
+      "errorCode": "PAY_002"
+    },
+    "PAYMENT_ALREADY_PROCESSED": {
+      "statusCode": 409,
+      "message": "Payment has already been processed",
+      "errorCode": "PAY_003"
+    }
+  }
+}
