@@ -1,0 +1,150 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../node_modules/@prisma-public/prisma/client"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("PUBLIC_DATABASE_URL")
+  directUrl = env("DIRECT_URL_Globle")
+}
+
+model Tenant {
+  id                     Int                      @id @default(autoincrement())
+  createdAt              DateTime                 @default(now())
+  updatedAt              DateTime                 @default(now())
+  code                   String
+  name                   String
+  website                String?
+  metadata               Json?
+  isMigration            Boolean                  @default(false)
+  address                Json?
+  phoneNumber            String?
+  TenantMigrationHistory TenantMigrationHistory[]
+  Subscription           Subscription?
+  users                  User[]
+  transactions           Transactions[]
+}
+
+model Subscription {
+  id                     Int      @id @default(autoincrement())
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @default(now())
+  subscriptionStripeId   String?
+  subscriptionStripeName String?
+  tenant                 Tenant   @relation(fields: [tenantId], references: [id])
+  tenantId               Int      @unique
+  maxUsers               Int
+  startDate              DateTime
+  endDate                DateTime
+  status                 Boolean  @default(false)
+}
+
+model Transactions {
+  id              Int    @id @default(autoincrement())
+  paymentIntentId String @unique
+
+  status        String?
+  amount        Decimal? @db.Decimal(10, 2)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @default(now())
+  Tenant        Tenant?  @relation(fields: [tenantId], references: [id])
+  tenantId      Int?
+  User          User?    @relation(fields: [userId], references: [id])
+  userId        Int?
+  paymentIntent Json?
+}
+
+model User {
+  id       Int      @id @default(autoincrement())
+  email    String   @unique
+  isActive Boolean? @default(false)
+
+  Tenant          Tenant? @relation(fields: [tenantId], references: [id])
+  profilePhotoUrl String?
+  tenantId        Int?
+  firstName       String
+  lastName        String?
+  stripeUserId    String?
+  password        String?
+
+  isSocialLoggedIn Boolean?       @default(false)
+  Transactions     Transactions[]
+  RoleLookup       RoleLookup[]
+}
+
+model RoleLookup {
+  id Int @id @default(autoincrement())
+
+  User           User?            @relation(fields: [userId], references: [id])
+  userId         Int?
+  roleLookup     Lookup?          @relation(fields: [roleLookupId], references: [id])
+  roleLookupId   Int?
+  RolePermission RolePermission[]
+}
+
+model Lookup {
+  id           Int          @id @default(autoincrement())
+  name         String
+  LookupType   LookupType?  @relation(fields: [lookupTypeId], references: [id])
+  lookupTypeId Int?
+  value        String?
+  lable        String?
+  orderId      Int?
+  metaData     Json?
+  isActive     Boolean      @default(true)
+  RoleLookup   RoleLookup[]
+}
+
+model LookupType {
+  id       Int      @id @default(autoincrement())
+  name     String
+  value    String?
+  lable    String?
+  orderId  Int?
+  metaData Json?
+  isActive Boolean  @default(true)
+  lookups  Lookup[]
+}
+
+model TenantMigrationHistory {
+  id        Int       @id @default(autoincrement())
+  Tenant    Tenant?   @relation(fields: [tenantId], references: [id])
+  tenantId  Int?
+  message   String?
+  status    String?
+  queueId   String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @default(now())
+}
+
+model Permission {
+  id          Int     @id @default(autoincrement())
+  resource    String
+  action      String
+  description String?
+  conditions  Json?
+
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  RolePermission RolePermission[]
+
+  @@unique([resource, action])
+}
+
+model RolePermission {
+  id           Int @id @default(autoincrement())
+  roleId       Int
+  permissionId Int
+
+  conditions Json?
+
+  role       RoleLookup @relation(fields: [roleId], references: [id])
+  permission Permission @relation(fields: [permissionId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@unique([roleId, permissionId])
+  @@index([roleId])
+  @@index([permissionId])
+}

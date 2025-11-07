@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+
+  previewFeatures = ["fullTextSearchPostgres"]
+}
+
+datasource db {
+  provider          = "postgresql"
+  url               = env("DATABASE_URL")
+  shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
+  directUrl         = env("DIRECT_URL_Schema")
+}
+
+model User {
+  id               Int          @id @default(autoincrement())
+  email            String       @unique
+  isActive         Boolean?     @default(false)
+  profilePhotoUrl  String?
+  tenantId         Int?
+  firstName        String
+  lastName         String?
+  password         String?
+  isSocialLoggedIn Boolean?     @default(false)
+  hashedRt         String?
+  RoleLookup       RoleLookup[]
+}
+
+model RoleLookup {
+  id Int @id @default(autoincrement())
+
+  User         User?   @relation(fields: [userId], references: [id])
+  userId       Int?
+  roleLookup   Lookup? @relation(fields: [roleLookupId], references: [id])
+  roleLookupId Int?
+}
+
+model Lookup {
+  id           Int          @id @default(autoincrement())
+  name         String
+  LookupType   LookupType?  @relation(fields: [lookupTypeId], references: [id])
+  lookupTypeId Int?
+  value        String?
+  lable        String?
+  orderId      Int?
+  metaData     Json?
+  isActive     Boolean      @default(true)
+  RoleLookup   RoleLookup[]
+}
+
+model LookupType {
+  id       Int      @id @default(autoincrement())
+  name     String
+  value    String?
+  lable    String?
+  orderId  Int?
+  metaData Json?
+  Lookup   Lookup[]
+  isActive Boolean  @default(true)
+}
